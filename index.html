@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظومة حصر وإدارة عقود التقنين وأملاك الدولة — الإدارة العامة لري سوهاج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       1. المتغيرات التصميمية (:root) المستوحاة من إدارة المياه والري بسوهاج
+       ===================================================================== */
+    :root {
+      --bg-page: #eef3f7;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --header-grad: linear-gradient(135deg, #06344f 0%, #0b537a 52%, #097268 100%);
+      --primary: #0b537a;
+      --primary-dark: #06344f;
+      --primary-soft: #e0f2fe;
+      --water-teal: #097268;
+      --water-teal-soft: #d1fae5;
+      --sand-gold: #b45309;
+      --sand-gold-soft: #fef3c7;
+      --danger-red: #b91c1c;
+      --danger-red-soft: #fee2e2;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --border: #d5e0ea;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 6px rgba(6, 52, 79, 0.06);
+      --shadow-md: 0 10px 24px -8px rgba(6, 52, 79, 0.12);
+      --shadow-lg: 0 22px 48px -12px rgba(6, 52, 79, 0.25);
+      --transition: all 0.2s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--slate-900);
+      line-height: 1.65;
+      direction: rtl;
+      text-align: right;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* =====================================================================
+       2. الترويسة الرسمية والهوية المؤسسية
+       ===================================================================== */
+    .gov-header {
+      background: var(--header-grad);
+      color: #ffffff;
+      padding: 1.5rem 0 2.1rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .gov-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .brand-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .system-title {
+      font-size: clamp(1.15rem, 2.3vw, 1.58rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .system-subtitle {
+      font-size: 0.92rem;
+      color: #bae6fd;
+      font-weight: 700;
+    }
+
+    .legal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .legal-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .header-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-desc {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      max-width: 820px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    /* =====================================================================
+       3. الأزرار والبطاقات والشارات
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      padding: 0.58rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #7dd3fc;
+      outline-offset: 2px;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-white:hover {
+      background: #f0f9ff;
+      transform: translateY(-1px);
+    }
+
+    .btn-teal {
+      background: var(--water-teal);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background: #075951;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--slate-700);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #bae6fd;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-red-soft);
+      color: var(--danger-red);
+      border-color: #fecaca;
+    }
+
+    .btn-danger-soft:hover {
+      background: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    .main-layout {
+      padding: 1.5rem 0 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-head {
+      padding: 1.05rem 1.35rem;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .card-body {
+      padding: 1.25rem 1.35rem;
+    }
+
+    /* =====================================================================
+       4. البطاقات الإحصائية الحية (KPIs)
+       ===================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--kpi-accent, var(--primary));
+    }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-value {
+      font-size: 1.34rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.35;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      margin-top: 0.35rem;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       5. شريط البحث والفلترة المتقدم
+       ===================================================================== */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      padding: 0.56rem 0.75rem;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--slate-900);
+      background: #ffffff;
+      transition: var(--transition);
+    }
+
+    .input:focus,
+    .select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(11, 83, 122, 0.14);
+    }
+
+    .filter-summary-bar {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--slate-200);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+    }
+
+    .filter-summary-text {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .muted {
+      color: var(--slate-500);
+      font-size: 0.78rem;
+    }
+
+    /* =====================================================================
+       6. جدول الحصر التفصيلي والشارات
+       ===================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1200px;
+      font-size: 0.85rem;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: var(--slate-700);
+      font-weight: 800;
+      padding: 0.8rem 0.72rem;
+      border-bottom: 2px solid var(--slate-200);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.82rem 0.72rem;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .file-no {
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: block;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-blue {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .badge-teal {
+      background: var(--water-teal-soft);
+      color: #065f46;
+    }
+
+    .badge-gold {
+      background: var(--sand-gold-soft);
+      color: var(--sand-gold);
+    }
+
+    .badge-red {
+      background: var(--danger-red-soft);
+      color: var(--danger-red);
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 0.2rem;
+    }
+
+    .map-link:hover {
+      text-decoration: underline;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 2.8rem 1rem;
+      color: var(--slate-500);
+    }
+
+    /* =====================================================================
+       7. النوافذ المنبثقة (إضافة / تعديل عقد + تقرير فردي وطباعة)
+       ===================================================================== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      padding: 1rem 1.35rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--slate-700);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      background: var(--slate-200);
+    }
+
+    .modal-body {
+      padding: 1.3rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .agri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .form-section-title {
+      grid-column: 1 / -1;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border-right: 4px solid var(--primary);
+      padding: 0.44rem 0.75rem;
+      border-radius: var(--radius-sm);
+      margin-top: 0.25rem;
+    }
+
+    .finance-summary {
+      grid-column: 1 / -1;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .notice {
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .notice.show {
+      display: block;
+    }
+
+    .notice-err {
+      background: var(--danger-red-soft);
+      color: var(--danger-red);
+      border: 1px solid #fecaca;
+    }
+
+    .notice-ok {
+      background: var(--water-teal-soft);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .report-box {
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      background: #ffffff;
+    }
+
+    .report-top {
+      text-align: center;
+      border-bottom: 2px solid var(--primary-dark);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .report-cell {
+      background: var(--bg-subtle);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.78rem;
+    }
+
+    .report-cell-label {
+      font-size: 0.76rem;
+      color: var(--slate-500);
+      font-weight: 700;
+    }
+
+    .report-cell-value {
+      font-size: 0.89rem;
+      color: var(--slate-900);
+      font-weight: 800;
+      margin-top: 0.15rem;
+    }
+
+    /* =====================================================================
+       8. تنسيقات الطباعة والاستجابة للشاشات
+       ===================================================================== */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .gov-header,
+      #kpiSection,
+      #filterSection,
+      #tableSection,
+      .modal-head,
+      .no-print {
+        display: none !important;
+      }
+      .modal {
+        position: static;
+        display: block !important;
+        background: none;
+        padding: 0;
+      }
+      .modal-panel {
+        max-width: 100%;
+        max-height: none;
+        box-shadow: none;
+        border: none;
+      }
+      .modal-body {
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .agri-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-value {
+        font-size: 1.18rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- الترويسة الرسمية -->
+  <header class="gov-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0c1.4-1.4 2.8-2 4-2.2" />
+              <path d="M2 17c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0c1.4-1.4 2.8-2 4-2.2" />
+              <path d="M12 3v6" />
+              <path d="M8 6l4-3 4 3" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="system-title">منظومة حصر وإدارة عقود التقنين وأملاك الدولة — الإدارة العامة لري سوهاج</h1>
+            <p class="system-subtitle">قطاع الري • وزارة الموارد المائية والري • 12 هندسة ري معتمدة بمحافظة سوهاج</p>
+          </div>
+        </div>
+        <div class="legal-badges">
+          <span class="legal-badge">القانون رقم 144 لسنة 2017</span>
+          <span class="legal-badge">قانون الموارد المائية والري رقم 147 لسنة 2021</span>
+        </div>
+      </div>
+
+      <div class="header-bottom">
+        <p class="header-desc">
+          منظومة متكاملة لحصر وفلترة وإدارة ملفات التقنين وأملاك الدولة على أراضي ومنافع الري بسوهاج مع التحقق من التبعية الهندسية للمجاري المائية وحرم المنافع العامة، وحساب المساحات السكنية والتجارية (m²) والزراعية (فدان / قيراط / سهم)، ومتابعة موقف اللجان والتقدير والمقدم والأقساط والإحداثيات الجغرافية.
+        </p>
+        <div class="btn-row">
+          <button type="button" id="addContractBtn" class="btn btn-white">+ إضافة عقد جديد</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-teal">تصدير CSV (Excel)</button>
+          <button type="button" id="printFilteredBtn" class="btn btn-outline-light">طباعة التقرير المفلتر</button>
+          <button type="button" id="resetSeedBtn" class="btn btn-outline-light">استعادة البيانات التجريبية</button>
+          <button type="button" id="clearAllBtn" class="btn btn-outline-light">تفريغ السجل</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container main-layout">
+    <div id="globalNotice" class="notice" role="status" aria-live="polite"></div>
+
+    <!-- البطاقات الإحصائية الحية (KPIs) -->
+    <section id="kpiSection" aria-label="المؤشرات الإحصائية الحية">
+      <div id="kpiGrid" class="kpi-grid"></div>
+    </section>
+
+    <!-- شريط البحث والفلترة المتقدم -->
+    <section id="filterSection" class="card" aria-label="البحث والفلترة المتقدمة">
+      <div class="card-head">
+        <h2 class="card-title">شريط البحث والفلترة المتقدم</h2>
+        <button type="button" id="resetFiltersBtn" class="btn btn-secondary btn-sm">إعادة ضبط الفلاتر</button>
+      </div>
+      <div class="card-body">
+        <div class="filter-grid">
+          <div class="field">
+            <label for="searchBox" class="field-label">بحث نصي فوري (رقم العقد / المنتفع / المجرى المائي)</label>
+            <input type="search" id="searchBox" class="input" placeholder="مثال: SOH-2025 أو ترعة نجع حمادي..." />
+          </div>
+
+          <div class="field">
+            <label for="filterEng" class="field-label">الهندسة المختصة (12 هندسة)</label>
+            <select id="filterEng" class="select">
+              <option value="ALL">جميع الهندسات (12 هندسة)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterUsage" class="field-label">نوع الاستغلال</label>
+            <select id="filterUsage" class="select">
+              <option value="ALL">جميع أنواع الاستغلال</option>
+              <option value="سكني">سكني (م²)</option>
+              <option value="زراعي">زراعي (فدان / قيراط / سهم)</option>
+              <option value="تجاري / صناعي / خدمي">تجاري / صناعي / خدمي (م²)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterCommittee" class="field-label">موقف اللجنة الفنية والمعاينة</label>
+            <select id="filterCommittee" class="select">
+              <option value="ALL">جميع مواقف اللجان</option>
+              <option value="تمت المعاينة">تمت المعاينة</option>
+              <option value="قيد المعاينة">قيد المعاينة</option>
+              <option value="بانتظار اللجنة">بانتظار اللجنة</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterPayment" class="field-label">حالة السداد</label>
+            <select id="filterPayment" class="select">
+              <option value="ALL">جميع حالات السداد</option>
+              <option value="منتظم">منتظم</option>
+              <option value="متأخر">متأخر</option>
+              <option value="مسدد بالكامل">مسدد بالكامل</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-summary-bar">
+          <div id="filterSummaryText" class="filter-summary-text">عرض جميع العقود المسجلة</div>
+          <div class="muted">يتم تحديث المؤشرات والجدول والتصدير والطباعة فورياً حسب الفلاتر النشطة</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- جدول البيانات التفاعلي -->
+    <section id="tableSection" class="card" aria-label="جدول حصر عقود التقنين">
+      <div class="card-head">
+        <h2 class="card-title">سجل عقود التقنين وأملاك الدولة بالإدارة العامة لري سوهاج</h2>
+        <span id="visibleCountBadge" class="badge badge-blue">0 عقد</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم العقد / الملف</th>
+              <th>المنتفع والتعاقد</th>
+              <th>الهندسة والمجرى المائي</th>
+              <th>الاستغلال والمساحة</th>
+              <th>الإحداثيات (GPS)</th>
+              <th>اللجنة والتقدير والموقف المالي</th>
+              <th>حالة السداد</th>
+              <th class="no-print">الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="contractsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة إضافة / تعديل عقد تقنين -->
+  <div id="contractModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="contractModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="contractModalTitle" class="modal-title">إضافة عقد تقنين جديد</h2>
+        <button type="button" id="closeContractModalBtn" class="modal-close" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="formErrBox" class="notice notice-err" role="alert"></div>
+
+        <form id="contractForm" novalidate>
+          <input type="hidden" id="editId" />
+
+          <div class="form-grid">
+            <div class="form-section-title">1. بيانات العقد والمنتفع والتبعية الهندسية للمجرى المائي</div>
+
+            <div class="field">
+              <label for="contractNumber" class="field-label">رقم العقد / الملف *</label>
+              <input type="text" id="contractNumber" class="input" required placeholder="مثال: SOH-2026-045" />
+            </div>
+
+            <div class="field">
+              <label for="applicantName" class="field-label">اسم المنتفع / المتعاقد *</label>
+              <input type="text" id="applicantName" class="input" required placeholder="الاسم الرباعي أو اسم الجهة المتعاقدة" />
+            </div>
+
+            <div class="field">
+              <label for="nationalIdOrEntity" class="field-label">الرقم القومي أو جهة التعاقد *</label>
+              <input type="text" id="nationalIdOrEntity" class="input" required placeholder="رقم قومي (14 رقم) أو اسم الجهة" />
+            </div>
+
+            <div class="field">
+              <label for="engineering" class="field-label">الهندسة المختصة (12 هندسة) *</label>
+              <select id="engineering" class="select" required></select>
+            </div>
+
+            <div class="field" style="grid-column: span 2;">
+              <label for="waterway" class="field-label">اسم المجرى المائي (ترعة / مصرف / جنابية) *</label>
+              <input type="text" id="waterway" class="input" required placeholder="مثال: ترعة الكسرة أو ترعة نجع حمادي الشرقية" />
+            </div>
+
+            <div class="field" style="grid-column: 1 / -1;">
+              <label class="field-label" style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer;">
+                <input type="checkbox" id="waterwayVerified" checked />
+                <span>تأكيد تبعية المجرى المائي للهندسة المختصة ومطابقة ضوابط حرم المنافع العامة (القانون رقم 147 لسنة 2021)</span>
+              </label>
+            </div>
+
+            <div class="form-section-title">2. نوع الاستغلال وحقول المساحة الديناميكية</div>
+
+            <div class="field">
+              <label for="usageType" class="field-label">نوع الاستغلال *</label>
+              <select id="usageType" class="select" required>
+                <option value="سكني">سكني (بالمتر المربع m²)</option>
+                <option value="زراعي">زراعي (فدان / قيراط / سهم)</option>
+                <option value="تجاري / صناعي / خدمي">تجاري / صناعي / خدمي (بالمتر المربع m²)</option>
+              </select>
+            </div>
+
+            <div id="sqmFieldGroup" class="field">
+              <label for="areaSqm" class="field-label">المساحة بالمتر المربع (m²) *</label>
+              <input type="number" id="areaSqm" class="input" min="0.01" step="0.01" placeholder="مثال: 200" />
+            </div>
+
+            <div id="agriFieldGroup" class="field" style="grid-column: 1 / -1; display: none;">
+              <label class="field-label">المساحة الزراعية (فدان / قيراط / سهم) *</label>
+              <div class="agri-grid">
+                <div class="field">
+                  <label for="areaFeddan" class="field-label">فدان</label>
+                  <input type="number" id="areaFeddan" class="input" min="0" step="1" value="0" />
+                </div>
+                <div class="field">
+                  <label for="areaQirat" class="field-label">قيراط (0 - 23)</label>
+                  <input type="number" id="areaQirat" class="input" min="0" max="23" step="1" value="0" />
+                </div>
+                <div class="field">
+                  <label for="areaSahm" class="field-label">سهم (0 - 23.99)</label>
+                  <input type="number" id="areaSahm" class="input" min="0" max="23.99" step="0.1" value="0" />
+                </div>
+              </div>
+              <span id="agriConvertedHint" class="muted" style="margin-top: 0.25rem;">المعادل: 0.0000 فدان (0.00 سهم)</span>
+            </div>
+
+            <div class="form-section-title">3. إحداثيات الموقع الجغرافية (GPS)</div>
+
+            <div class="field">
+              <label for="gpsLat" class="field-label">خط العرض (Latitude) *</label>
+              <input type="number" id="gpsLat" class="input" step="0.000001" required placeholder="26.558920" />
+            </div>
+
+            <div class="field">
+              <label for="gpsLng" class="field-label">خط الطول (Longitude) *</label>
+              <input type="number" id="gpsLng" class="input" step="0.000001" required placeholder="31.697540" />
+            </div>
+
+            <div class="form-section-title">4. الموقف المالي واللجان الفنية وحالة السداد</div>
+
+            <div class="field">
+              <label for="committeeStatus" class="field-label">حالة اللجنة الفنية والمعاينة *</label>
+              <select id="committeeStatus" class="select" required>
+                <option value="تمت المعاينة">تمت المعاينة</option>
+                <option value="قيد المعاينة">قيد المعاينة</option>
+                <option value="بانتظار اللجنة">بانتظار اللجنة</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="valuationType" class="field-label">نوع التقدير *</label>
+              <select id="valuationType" class="select" required>
+                <option value="تقدير فني">تقدير فني</option>
+                <option value="تقدير جبري">تقدير جبري</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="totalValuation" class="field-label">إجمالي التقدير المالي (جنيه مصري) *</label>
+              <input type="number" id="totalValuation" class="input" min="0" step="0.01" required placeholder="0.00" />
+            </div>
+
+            <div class="field">
+              <label for="downPayment" class="field-label">المقدم المسدد (جنيه) *</label>
+              <input type="number" id="downPayment" class="input" min="0" step="0.01" required placeholder="0.00" />
+            </div>
+
+            <div class="field">
+              <label for="installmentsPaid" class="field-label">الأقساط المسددة (جنيه) *</label>
+              <input type="number" id="installmentsPaid" class="input" min="0" step="0.01" required placeholder="0.00" />
+            </div>
+
+            <div class="field">
+              <label for="paymentStatus" class="field-label">حالة السداد *</label>
+              <select id="paymentStatus" class="select" required>
+                <option value="منتظم">منتظم</option>
+                <option value="متأخر">متأخر</option>
+                <option value="مسدد بالكامل">مسدد بالكامل</option>
+              </select>
+            </div>
+
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="notes" class="field-label">ملاحظات فنية أو قانونية أو مالية</label>
+              <input type="text" id="notes" class="input" placeholder="مثال: استيفاء الكروكي المساحي وجدولة الأقساط المستحقة..." />
+            </div>
+
+            <div class="finance-summary">
+              <span>إجمالي التقدير المالي: <strong id="prevTotalVal">0.00 ج.م</strong></span>
+              <span>إجمالي المسدد (المقدم + الأقساط): <strong id="prevPaidVal">0.00 ج.م</strong></span>
+              <span>الأقساط المستحقة / المتبقي: <strong id="prevDueVal">0.00 ج.م</strong></span>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: 1.2rem; justify-content: flex-end;">
+            <button type="button" id="cancelContractBtn" class="btn btn-secondary">إلغاء</button>
+            <button type="submit" class="btn btn-teal">حفظ العقد</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة البطاقة التفصيلية / التقرير الفردي وطباعته -->
+  <div id="reportModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="reportModalTitle" class="modal-title">بطاقة تفصيلية وتقرير فردي لعقد تقنين</h2>
+        <button type="button" id="closeReportModalBtn" class="modal-close" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="reportContainer"></div>
+        <div class="btn-row no-print" style="margin-top: 1.2rem; justify-content: flex-end;">
+          <button type="button" id="printSingleBtn" class="btn btn-teal">طباعة التقرير الفردي</button>
+          <button type="button" id="closeReportFooterBtn" class="btn btn-secondary">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =======================================================================
+     * منظومة حصر وإدارة عقود التقنين وأملاك الدولة — الإدارة العامة لري سوهاج
+     * ملف HTML مستقل بالكامل بدون تبعيات خارجية للبرمجة
+     * =======================================================================
+     */
+
+    // 1. الهندسات الـ 12 المعتمدة بالإدارة العامة لري سوهاج ومجاريها المائية المرجعية
+    const SOHAG_12_ENGINEERINGS = [
+      { name: "هندسة ري سوهاج", waterways: ["ترعة الكسرة", "جنابية أولاد نصير", "مصرف سوهاج الرئيسي"] },
+      { name: "هندسة ري جهينة", waterways: ["ترعة جهينة الغربية", "جنابية نزلة عمارة", "مصرف جهينة"] },
+      { name: "هندسة ري طما", waterways: ["ترعة طما الشرقية", "جنابية مشطا", "مصرف طما العمومي"] },
+      { name: "هندسة ري المراغة", waterways: ["ترعة المراغة", "جنابية شندويل", "مصرف المراغة"] },
+      { name: "هندسة ري المنشأة", waterways: ["ترعة المنشأة", "جنابية أولاد حمزة", "مصرف المنشأة"] },
+      { name: "هندسة ري البلينا", waterways: ["ترعة نجع حمادي الشرقية", "جنابية برديس", "مصرف البلينا"] },
+      { name: "هندسة ري دار السلام", waterways: ["ترعة نجع حمادي الشرقية - فرع دار السلام", "جنابية أولاد يحيى", "مصرف دار السلام"] },
+      { name: "هندسة ري أخميم", waterways: ["ترعة أخميم الشرقية", "جنابية الكولة", "مصرف أخميم"] },
+      { name: "هندسة ري شرق جرجا", waterways: ["ترعة نجع حمادي الشرقية - قطاع جرجا", "جنابية بيت داود", "مصرف شرق جرجا"] },
+      { name: "هندسة ري غرب جرجا", waterways: ["ترعة نجع حمادي الغربية - قطاع جرجا", "جنابية خارفة جرجا", "مصرف غرب جرجا"] },
+      { name: "هندسة ري شرق طهطا", waterways: ["ترعة السوهاجية الشرقية", "جنابية الصوامعة شرق", "مصرف شرق طهطا"] },
+      { name: "هندسة ري غرب طهطا", waterways: ["ترعة السوهاجية الغربية", "جنابية كوم بدر", "مصرف غرب طهطا"] }
+    ];
+
+    const STORAGE_KEY = "sohag_legalization_system_v3";
+
+    // 2. بيانات أولية نموذجية واقعية عبر عدة هندسات وأنواع استغلال
+    const SEED_CONTRACTS = [
+      {
+        id: "soh-seed-1",
+        contractNumber: "SOH-2025-001",
+        applicantName: "محمود عبد الرحمن حسن",
+        nationalIdOrEntity: "28405122601458",
+        engineering: "هندسة ري سوهاج",
+        waterway: "ترعة الكسرة",
+        waterwayVerified: true,
+        usageType: "سكني",
+        areaSqm: 210,
+        areaAgriculture: { feddan: 0, qirat: 0, sahm: 0 },
+        gpsLat: 26.558920,
+        gpsLng: 31.697540,
+        committeeStatus: "تمت المعاينة",
+        valuationType: "تقدير فني",
+        totalValuation: 315000,
+        downPayment: 150000,
+        installmentsPaid: 165000,
+        paymentStatus: "مسدد بالكامل",
+        notes: "تم السداد الكامل ومطابقة الحدود مع حرم المجرى المائي"
+      },
+      {
+        id: "soh-seed-2",
+        contractNumber: "SOH-2025-002",
+        applicantName: "سعيد أحمد أبو ضيف",
+        nationalIdOrEntity: "27911042600812",
+        engineering: "هندسة ري البلينا",
+        waterway: "ترعة نجع حمادي الشرقية",
+        waterwayVerified: true,
+        usageType: "زراعي",
+        areaSqm: 0,
+        areaAgriculture: { feddan: 2, qirat: 14, sahm: 6 },
+        gpsLat: 26.228410,
+        gpsLng: 32.001920,
+        committeeStatus: "تمت المعاينة",
+        valuationType: "تقدير فني",
+        totalValuation: 210000,
+        downPayment: 70000,
+        installmentsPaid: 80000,
+        paymentStatus: "منتظم",
+        notes: "انتظام كامل في سداد الأقساط السنوية"
+      },
+      {
+        id: "soh-seed-3",
+        contractNumber: "SOH-2025-003",
+        applicantName: "مؤسسة الصعيد للتوريدات والخدمات",
+        nationalIdOrEntity: "شركة مساهمة - سجل 44812",
+        engineering: "هندسة ري أخميم",
+        waterway: "مصرف أخميم",
+        waterwayVerified: true,
+        usageType: "تجاري / صناعي / خدمي",
+        areaSqm: 480,
+        areaAgriculture: { feddan: 0, qirat: 0, sahm: 0 },
+        gpsLat: 26.567340,
+        gpsLng: 31.744890,
+        committeeStatus: "بانتظار اللجنة",
+        valuationType: "تقدير جبري",
+        totalValuation: 720000,
+        downPayment: 180000,
+        installmentsPaid: 0,
+        paymentStatus: "متأخر",
+        notes: "قيد العرض على اللجنة الفنية لاستيفاء سداد القسط المستحق"
+      },
+      {
+        id: "soh-seed-4",
+        contractNumber: "SOH-2025-004",
+        applicantName: "فاطمة محمد علي إسماعيل",
+        nationalIdOrEntity: "29003192602194",
+        engineering: "هندسة ري طما",
+        waterway: "ترعة طما الشرقية",
+        waterwayVerified: true,
+        usageType: "سكني",
+        areaSqm: 145,
+        areaAgriculture: { feddan: 0, qirat: 0, sahm: 0 },
+        gpsLat: 26.890850,
+        gpsLng: 31.439120,
+        committeeStatus: "قيد المعاينة",
+        valuationType: "تقدير فني",
+        totalValuation: 174000,
+        downPayment: 54000,
+        installmentsPaid: 40000,
+        paymentStatus: "منتظم",
+        notes: "جارية المعاينة الميدانية من مهندسي الهندسة المختصة"
+      },
+      {
+        id: "soh-seed-5",
+        contractNumber: "SOH-2025-005",
+        applicantName: "عبد الناصر جاد الكريم",
+        nationalIdOrEntity: "27508222603319",
+        engineering: "هندسة ري غرب طهطا",
+        waterway: "ترعة السوهاجية الغربية",
+        waterwayVerified: true,
+        usageType: "زراعي",
+        areaSqm: 0,
+        areaAgriculture: { feddan: 1, qirat: 18, sahm: 12 },
+        gpsLat: 26.767980,
+        gpsLng: 31.495210,
+        committeeStatus: "تمت المعاينة",
+        valuationType: "تقدير فني",
+        totalValuation: 135000,
+        downPayment: 135000,
+        installmentsPaid: 0,
+        paymentStatus: "مسدد بالكامل",
+        notes: "سداد فوري كامل لقيمة التقدير الفني"
+      },
+      {
+        id: "soh-seed-6",
+        contractNumber: "SOH-2025-006",
+        applicantName: "مركز النيل للخدمات الهندسية والطبية",
+        nationalIdOrEntity: "منشأة خدمية - ترخيص 912",
+        engineering: "هندسة ري شرق جرجا",
+        waterway: "ترعة نجع حمادي الشرقية - قطاع جرجا",
+        waterwayVerified: true,
+        usageType: "تجاري / صناعي / خدمي",
+        areaSqm: 320,
+        areaAgriculture: { feddan: 0, qirat: 0, sahm: 0 },
+        gpsLat: 26.341520,
+        gpsLng: 31.897910,
+        committeeStatus: "تمت المعاينة",
+        valuationType: "تقدير فني",
+        totalValuation: 480000,
+        downPayment: 160000,
+        installmentsPaid: 160000,
+        paymentStatus: "منتظم",
+        notes: "مطابق للضوابط الهندسية وحرم الري"
+      }
+    ];
+
+    // 3. حالة التطبيق والفلاتر
+    const state = {
+      contracts: [],
+      filters: {
+        search: "",
+        engineering: "ALL",
+        usageType: "ALL",
+        committeeStatus: "ALL",
+        paymentStatus: "ALL"
+      }
+    };
+
+    // 4. دوال التنسيق والتحويل الهندسي والمالي
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtMoney(val) {
+      const n = Number(val) || 0;
+      return `${n.toLocaleString("ar-EG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ج.م`;
+    }
+
+    function fmtNum(val, decimals = 2) {
+      const n = Number(val) || 0;
+      return n.toLocaleString("ar-EG", { maximumFractionDigits: decimals });
+    }
+
+    /**
+     * تحويل المساحة الزراعية:
+     * 1 فدان = 24 قيراط = 576 سهم | 1 قيراط = 24 سهم
+     */
+    function convertAgriculture(agri = {}) {
+      const feddan = Number(agri.feddan) || 0;
+      const qirat = Number(agri.qirat) || 0;
+      const sahm = Number(agri.sahm) || 0;
+      const totalSahm = feddan * 576 + qirat * 24 + sahm;
+      const totalFeddan = totalSahm / 576;
+      return { feddan, qirat, sahm, totalSahm, totalFeddan };
+    }
+
+    function formatAgriParts(agri = {}) {
+      const f = Number(agri.feddan) || 0;
+      const q = Number(agri.qirat) || 0;
+      const s = Number(agri.sahm) || 0;
+      const parts = [];
+      if (f > 0) parts.push(`${fmtNum(f, 0)} فدان`);
+      if (q > 0) parts.push(`${fmtNum(q, 0)} قيراط`);
+      if (s > 0) parts.push(`${fmtNum(s, 2)} سهم`);
+      return parts.length ? parts.join(" و ") : "0 فدان";
+    }
+
+    function formatContractArea(contract) {
+      if (contract.usageType === "زراعي") {
+        const { totalFeddan, totalSahm } = convertAgriculture(contract.areaAgriculture);
+        return `${formatAgriParts(contract.areaAgriculture)} (${fmtNum(totalFeddan, 4)} فدان / ${fmtNum(totalSahm, 1)} سهم)`;
+      }
+      return `${fmtNum(contract.areaSqm, 2)} م²`;
+    }
+
+    function calcPaidTotal(contract) {
+      return (Number(contract.downPayment) || 0) + (Number(contract.installmentsPaid) || 0);
+    }
+
+    function calcDueRemaining(contract) {
+      return Math.max(0, (Number(contract.totalValuation) || 0) - calcPaidTotal(contract));
+    }
+
+    function verifyWaterwayAffiliation(engName, waterwayName) {
+      const eng = SOHAG_12_ENGINEERINGS.find((item) => item.name === engName);
+      const w = (waterwayName || "").trim();
+      if (!eng || !w) return { verified: false, label: "غير مؤكد" };
+      const isDirect = eng.waterways.some((item) => w.includes(item) || item.includes(w));
+      return isDirect
+        ? { verified: true, label: "مجرى معتمد ضمن نطاق الهندسة" }
+        : { verified: true, label: "مسجل ضمن نطاق الهندسة وحرم الري" };
+    }
+
+    function getPaymentBadge(status) {
+      if (status === "مسدد بالكامل") return "badge-teal";
+      if (status === "منتظم") return "badge-blue";
+      if (status === "متأخر") return "badge-red";
+      return "badge-gold";
+    }
+
+    function getCommitteeBadge(status) {
+      if (status === "تمت المعاينة") return "badge-teal";
+      if (status === "قيد المعاينة") return "badge-gold";
+      return "badge-blue";
+    }
+
+    function getUsageBadge(usage) {
+      if (usage === "زراعي") return "badge-teal";
+      if (usage === "تجاري / صناعي / خدمي") return "badge-gold";
+      return "badge-blue";
+    }
+
+    function showNotice(message, type = "ok") {
+      const box = document.getElementById("globalNotice");
+      if (!box) return;
+      box.textContent = message;
+      box.className = `notice show ${type === "err" ? "notice-err" : "notice-ok"}`;
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => {
+        box.className = "notice";
+      }, 4500);
+    }
+
+    // 5. التخزين المحلي (localStorage)
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_CONTRACTS));
+          return [...SEED_CONTRACTS];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...SEED_CONTRACTS];
+      } catch (err) {
+        console.error("خطأ في قراءة البيانات من localStorage:", err);
+        return [...SEED_CONTRACTS];
+      }
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.contracts));
+      } catch (err) {
+        console.error("خطأ في حفظ البيانات إلى localStorage:", err);
+        showNotice("تعذر حفظ التغييرات محلياً في المتصفح.", "err");
+      }
+    }
+
+    // 6. تعبئة قوائم الهندسات الـ 12
+    function populateEngineerings() {
+      const filterEng = document.getElementById("filterEng");
+      const formEng = document.getElementById("engineering");
+
+      if (filterEng) {
+        filterEng.innerHTML = `<option value="ALL">جميع الهندسات (12 هندسة)</option>`;
+        SOHAG_12_ENGINEERINGS.forEach((e) => {
+          const opt = document.createElement("option");
+          opt.value = e.name;
+          opt.textContent = e.name;
+          filterEng.appendChild(opt);
+        });
+      }
+
+      if (formEng) {
+        formEng.innerHTML = `<option value="">اختر الهندسة المختصة...</option>`;
+        SOHAG_12_ENGINEERINGS.forEach((e) => {
+          const opt = document.createElement("option");
+          opt.value = e.name;
+          opt.textContent = e.name;
+          formEng.appendChild(opt);
+        });
+      }
+    }
+
+    // 7. الفلترة والبحث النصي الفوري
+    function getFilteredContracts() {
+      const q = state.filters.search.trim().toLowerCase();
+      return state.contracts.filter((c) => {
+        if (state.filters.engineering !== "ALL" && c.engineering !== state.filters.engineering) {
+          return false;
+        }
+        if (state.filters.usageType !== "ALL" && c.usageType !== state.filters.usageType) {
+          return false;
+        }
+        if (state.filters.committeeStatus !== "ALL" && c.committeeStatus !== state.filters.committeeStatus) {
+          return false;
+        }
+        if (state.filters.paymentStatus !== "ALL" && c.paymentStatus !== state.filters.paymentStatus) {
+          return false;
+        }
+        if (q) {
+          const haystack = [
+            c.contractNumber,
+            c.applicantName,
+            c.nationalIdOrEntity,
+            c.engineering,
+            c.waterway,
+            c.usageType,
+            c.committeeStatus,
+            c.valuationType,
+            c.paymentStatus,
+            c.notes
+          ]
+            .join(" ")
+            .toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    // 8. تحديث البطاقات الإحصائية الحية (KPIs)
+    function renderKPIs(list) {
+      const grid = document.getElementById("kpiGrid");
+      if (!grid) return;
+
+      let nonAgriSqm = 0;
+      let resSqm = 0;
+      let commSqm = 0;
+      let agriTotalFeddan = 0;
+      let agriTotalSahm = 0;
+      let totalValuationSum = 0;
+      let totalDownSum = 0;
+      let totalInstallmentsPaidSum = 0;
+      let totalDueRemainingSum = 0;
+
+      list.forEach((c) => {
+        const val = Number(c.totalValuation) || 0;
+        const down = Number(c.downPayment) || 0;
+        const inst = Number(c.installmentsPaid) || 0;
+        const rem = calcDueRemaining(c);
+
+        totalValuationSum += val;
+        totalDownSum += down;
+        totalInstallmentsPaidSum += inst;
+        totalDueRemainingSum += rem;
+
+        if (c.usageType === "زراعي") {
+          const agri = convertAgriculture(c.areaAgriculture);
+          agriTotalFeddan += agri.totalFeddan;
+          agriTotalSahm += agri.totalSahm;
+        } else {
+          const sqm = Number(c.areaSqm) || 0;
+          nonAgriSqm += sqm;
+          if (c.usageType === "سكني") resSqm += sqm;
+          if (c.usageType === "تجاري / صناعي / خدمي") commSqm += sqm;
+        }
+      });
+
+      const kpis = [
+        {
+          label: "إجمالي العقود",
+          value: `${fmtNum(list.length, 0)} عقد`,
+          sub: `إجمالي المسجل في المنظومة: ${fmtNum(state.contracts.length, 0)} عقد`,
+          accent: "#0b537a"
+        },
+        {
+          label: "المساحة السكنية والتجارية (م²)",
+          value: `${fmtNum(nonAgriSqm, 2)} م²`,
+          sub: `سكني: ${fmtNum(resSqm, 2)} م² • تجاري/صناعي/خدمي: ${fmtNum(commSqm, 2)} م²`,
+          accent: "#0284c7"
+        },
+        {
+          label: "إجمالي المساحة الزراعية",
+          value: `${fmtNum(agriTotalFeddan, 4)} فدان`,
+          sub: `محولة بدقة إلى: ${fmtNum(agriTotalSahm, 1)} سهم (1 فدان = 24 قيراط = 576 سهم)`,
+          accent: "#097268"
+        },
+        {
+          label: "إجمالي قيمة التقدير والمقدمات والأقساط",
+          value: fmtMoney(totalValuationSum),
+          sub: `المقدمات: ${fmtMoney(totalDownSum)} • الأقساط المسددة: ${fmtMoney(totalInstallmentsPaidSum)} • المتبقي: ${fmtMoney(totalDueRemainingSum)}`,
+          accent: "#b45309"
+        }
+      ];
+
+      grid.innerHTML = kpis
+        .map(
+          (k) => `
+          <article class="kpi-card" style="--kpi-accent: ${k.accent};">
+            <div class="kpi-label">${esc(k.label)}</div>
+            <div class="kpi-value">${esc(k.value)}</div>
+            <div class="kpi-sub">${esc(k.sub)}</div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // 9. تحديث الجدول وملخص الفلاتر
+    function renderTable(list) {
+      const tbody = document.getElementById("contractsTbody");
+      const badge = document.getElementById("visibleCountBadge");
+      const summary = document.getElementById("filterSummaryText");
+
+      if (badge) badge.textContent = `${fmtNum(list.length, 0)} عقد`;
+
+      if (summary) {
+        const active = [];
+        if (state.filters.engineering !== "ALL") active.push(`الهندسة: ${state.filters.engineering}`);
+        if (state.filters.usageType !== "ALL") active.push(`الاستغلال: ${state.filters.usageType}`);
+        if (state.filters.committeeStatus !== "ALL") active.push(`اللجنة: ${state.filters.committeeStatus}`);
+        if (state.filters.paymentStatus !== "ALL") active.push(`السداد: ${state.filters.paymentStatus}`);
+        if (state.filters.search.trim()) active.push(`بحث: "${state.filters.search.trim()}"`);
+        summary.textContent = active.length
+          ? `الفلاتر النشطة (${active.length}): ${active.join(" | ")}`
+          : "عرض جميع العقود المسجلة عبر الهندسات الـ 12";
+      }
+
+      if (!tbody) return;
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8">
+              <div class="empty-box">
+                <p style="font-weight: 800; font-size: 1rem; margin-bottom: 0.35rem;">لا توجد عقود مطابقة لمعايير البحث أو الفلاتر الحالية</p>
+                <p class="muted">يمكنك إعادة ضبط الفلاتر أو إضافة عقد تقنين جديد أو استعادة البيانات التجريبية.</p>
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list
+        .map((c) => {
+          const val = Number(c.totalValuation) || 0;
+          const down = Number(c.downPayment) || 0;
+          const inst = Number(c.installmentsPaid) || 0;
+          const rem = calcDueRemaining(c);
+          const aff = verifyWaterwayAffiliation(c.engineering, c.waterway);
+          const lat = Number(c.gpsLat);
+          const lng = Number(c.gpsLng);
+          const mapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(lat)},${encodeURIComponent(lng)}`;
+
+          return `
+            <tr>
+              <td>
+                <span class="file-no">${esc(c.contractNumber)}</span>
+                <span class="muted">${esc(c.valuationType || "تقدير فني")}</span>
+              </td>
+              <td>
+                <div style="font-weight: 800;">${esc(c.applicantName)}</div>
+                <div class="muted">${esc(c.nationalIdOrEntity || "")}</div>
+              </td>
+              <td>
+                <div style="font-weight: 700;">${esc(c.engineering)}</div>
+                <div style="font-size: 0.82rem; color: var(--slate-700);">المجرى: ${esc(c.waterway)}</div>
+                <div class="muted">${c.waterwayVerified !== false ? "✓" : "•"} ${esc(aff.label)}</div>
+              </td>
+              <td>
+                <span class="badge ${getUsageBadge(c.usageType)}">${esc(c.usageType)}</span>
+                <div style="font-weight: 800; margin-top: 0.3rem;">${esc(formatContractArea(c))}</div>
+              </td>
+              <td>
+                <div style="font-family: monospace; font-size: 0.8rem; direction: ltr; text-align: right;">
+                  ${lat.toFixed(6)}, ${lng.toFixed(6)}
+                </div>
+                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="map-link">
+                  فتح على خرائط جوجل ↗
+                </a>
+              </td>
+              <td>
+                <span class="badge ${getCommitteeBadge(c.committeeStatus)}">${esc(c.committeeStatus)}</span>
+                <div style="margin-top: 0.3rem;">التقدير: <strong>${fmtMoney(val)}</strong></div>
+                <div class="muted">مقدم: ${fmtMoney(down)} | أقساط مسددة: ${fmtMoney(inst)}</div>
+                <div style="color: ${rem > 0 ? "var(--sand-gold)" : "var(--water-teal)"}; font-weight: 700;">
+                  متبقي / مستحق: ${fmtMoney(rem)}
+                </div>
+              </td>
+              <td>
+                <span class="badge ${getPaymentBadge(c.paymentStatus)}">${esc(c.paymentStatus)}</span>
+              </td>
+              <td class="no-print">
+                <div class="row-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openSingleReport('${esc(c.id)}')">تقرير</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="editContract('${esc(c.id)}')">تعديل</button>
+                  <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteContract('${esc(c.id)}')">حذف</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function updateDashboard() {
+      const filtered = getFilteredContracts();
+      renderKPIs(filtered);
+      renderTable(filtered);
+    }
+
+    // 10. إدارة النموذج وحقول المساحة الديناميكية والموقف المالي
+    function handleUsageChange() {
+      const usage = document.getElementById("usageType").value;
+      const sqmGroup = document.getElementById("sqmFieldGroup");
+      const agriGroup = document.getElementById("agriFieldGroup");
+
+      if (usage === "زراعي") {
+        sqmGroup.style.display = "none";
+        agriGroup.style.display = "flex";
+        updateAgriHint();
+      } else {
+        sqmGroup.style.display = "flex";
+        agriGroup.style.display = "none";
+      }
+    }
+
+    function updateAgriHint() {
+      const feddan = Number(document.getElementById("areaFeddan").value) || 0;
+      const qirat = Number(document.getElementById("areaQirat").value) || 0;
+      const sahm = Number(document.getElementById("areaSahm").value) || 0;
+      const { totalFeddan, totalSahm } = convertAgriculture({ feddan, qirat, sahm });
+      document.getElementById("agriConvertedHint").textContent =
+        `المعادل: ${fmtNum(totalFeddan, 4)} فدان (${fmtNum(totalSahm, 2)} سهم)`;
+    }
+
+    function updateFinancePreview() {
+      const val = Math.max(0, Number(document.getElementById("totalValuation").value) || 0);
+      const down = Math.max(0, Number(document.getElementById("downPayment").value) || 0);
+      const inst = Math.max(0, Number(document.getElementById("installmentsPaid").value) || 0);
+      const paid = down + inst;
+      const rem = Math.max(0, val - paid);
+
+      document.getElementById("prevTotalVal").textContent = fmtMoney(val);
+      document.getElementById("prevPaidVal").textContent = fmtMoney(paid);
+      document.getElementById("prevDueVal").textContent = fmtMoney(rem);
+    }
+
+    function openAddModal() {
+      document.getElementById("contractModalTitle").textContent = "إضافة عقد تقنين جديد";
+      document.getElementById("editId").value = "";
+      document.getElementById("contractForm").reset();
+      document.getElementById("waterwayVerified").checked = true;
+      document.getElementById("formErrBox").className = "notice notice-err";
+      handleUsageChange();
+      updateFinancePreview();
+      document.getElementById("contractModal").classList.add("open");
+    }
+
+    window.editContract = function (id) {
+      const c = state.contracts.find((item) => item.id === id);
+      if (!c) return;
+
+      document.getElementById("contractModalTitle").textContent = `تعديل عقد التقنين (${c.contractNumber})`;
+      document.getElementById("editId").value = c.id;
+      document.getElementById("contractNumber").value = c.contractNumber || "";
+      document.getElementById("applicantName").value = c.applicantName || "";
+      document.getElementById("nationalIdOrEntity").value = c.nationalIdOrEntity || "";
+      document.getElementById("engineering").value = c.engineering || "";
+      document.getElementById("waterway").value = c.waterway || "";
+      document.getElementById("waterwayVerified").checked = c.waterwayVerified !== false;
+      document.getElementById("usageType").value = c.usageType || "سكني";
+      document.getElementById("areaSqm").value = c.areaSqm || "";
+      document.getElementById("areaFeddan").value = c.areaAgriculture?.feddan ?? 0;
+      document.getElementById("areaQirat").value = c.areaAgriculture?.qirat ?? 0;
+      document.getElementById("areaSahm").value = c.areaAgriculture?.sahm ?? 0;
+      document.getElementById("gpsLat").value = c.gpsLat ?? "";
+      document.getElementById("gpsLng").value = c.gpsLng ?? "";
+      document.getElementById("committeeStatus").value = c.committeeStatus || "تمت المعاينة";
+      document.getElementById("valuationType").value = c.valuationType || "تقدير فني";
+      document.getElementById("totalValuation").value = c.totalValuation ?? 0;
+      document.getElementById("downPayment").value = c.downPayment ?? 0;
+      document.getElementById("installmentsPaid").value = c.installmentsPaid ?? 0;
+      document.getElementById("paymentStatus").value = c.paymentStatus || "منتظم";
+      document.getElementById("notes").value = c.notes || "";
+
+      document.getElementById("formErrBox").className = "notice notice-err";
+      handleUsageChange();
+      updateFinancePreview();
+      document.getElementById("contractModal").classList.add("open");
+    };
+
+    window.deleteContract = function (id) {
+      const target = state.contracts.find((item) => item.id === id);
+      if (!target) return;
+      state.contracts = state.contracts.filter((item) => item.id !== id);
+      saveToStorage();
+      updateDashboard();
+      showNotice(`تم حذف العقد (${target.contractNumber}) بنجاح.`);
+    };
+
+    function closeContractModal() {
+      document.getElementById("contractModal").classList.remove("open");
+    }
+
+    function submitContractForm(e) {
+      e.preventDefault();
+      const errBox = document.getElementById("formErrBox");
+      errBox.className = "notice notice-err";
+
+      const editId = document.getElementById("editId").value.trim();
+      const contractNumber = document.getElementById("contractNumber").value.trim();
+      const applicantName = document.getElementById("applicantName").value.trim();
+      const nationalIdOrEntity = document.getElementById("nationalIdOrEntity").value.trim();
+      const engineering = document.getElementById("engineering").value;
+      const waterway = document.getElementById("waterway").value.trim();
+      const waterwayVerified = document.getElementById("waterwayVerified").checked;
+      const usageType = document.getElementById("usageType").value;
+      const gpsLat = Number(document.getElementById("gpsLat").value);
+      const gpsLng = Number(document.getElementById("gpsLng").value);
+      const committeeStatus = document.getElementById("committeeStatus").value;
+      const valuationType = document.getElementById("valuationType").value;
+      const totalValuation = Number(document.getElementById("totalValuation").value);
+      const downPayment = Number(document.getElementById("downPayment").value);
+      const installmentsPaid = Number(document.getElementById("installmentsPaid").value);
+      const paymentStatus = document.getElementById("paymentStatus").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      const errors = [];
+      if (!contractNumber) errors.push("يرجى إدخال رقم العقد أو الملف.");
+      if (!applicantName) errors.push("يرجى إدخال اسم المنتفع أو المتعاقد.");
+      if (!nationalIdOrEntity) errors.push("يرجى إدخال الرقم القومي أو جهة التعاقد.");
+      if (!engineering) errors.push("يرجى اختيار الهندسة المختصة.");
+      if (!waterway) errors.push("يرجى إدخال اسم المجرى المائي.");
+      if (!waterwayVerified) errors.push("يرجى تأكيد تبعية المجرى المائي للهندسة وضوابط حرم المنافع العامة.");
+      if (Number.isNaN(gpsLat) || gpsLat < -90 || gpsLat > 90) errors.push("يرجى إدخال خط عرض صحيح (Latitude).");
+      if (Number.isNaN(gpsLng) || gpsLng < -180 || gpsLng > 180) errors.push("يرجى إدخال خط طول صحيح (Longitude).");
+      if (Number.isNaN(totalValuation) || totalValuation < 0) errors.push("يرجى إدخال إجمالي تقدير مالي صحيح.");
+      if (Number.isNaN(downPayment) || downPayment < 0) errors.push("يرجى إدخال مقدم مسدد صحيح.");
+      if (Number.isNaN(installmentsPaid) || installmentsPaid < 0) errors.push("يرجى إدخال قيمة أقساط مسددة صحيحة.");
+
+      let areaSqm = 0;
+      let areaAgriculture = { feddan: 0, qirat: 0, sahm: 0 };
+
+      if (usageType === "زراعي") {
+        const feddan = Number(document.getElementById("areaFeddan").value) || 0;
+        const qirat = Number(document.getElementById("areaQirat").value) || 0;
+        const sahm = Number(document.getElementById("areaSahm").value) || 0;
+        if (feddan < 0 || qirat < 0 || qirat > 23 || sahm < 0 || sahm >= 24) {
+          errors.push("يرجى التحقق من قيم الفدان والقيراط (0-23) والسهم (0-23.99).");
+        }
+        if (feddan === 0 && qirat === 0 && sahm === 0) {
+          errors.push("يرجى إدخال مساحة زراعية أكبر من الصفر.");
+        }
+        areaAgriculture = { feddan, qirat, sahm };
+      } else {
+        areaSqm = Number(document.getElementById("areaSqm").value);
+        if (Number.isNaN(areaSqm) || areaSqm <= 0) {
+          errors.push("يرجى إدخال المساحة بالمتر المربع (m²) أكبر من الصفر.");
+        }
+      }
+
+      if (errors.length > 0) {
+        errBox.textContent = errors.join(" • ");
+        errBox.classList.add("show");
+        return;
+      }
+
+      const payload = {
+        id: editId || `soh-${Date.now()}`,
+        contractNumber,
+        applicantName,
+        nationalIdOrEntity,
+        engineering,
+        waterway,
+        waterwayVerified,
+        usageType,
+        areaSqm: usageType === "زراعي" ? 0 : areaSqm,
+        areaAgriculture,
+        gpsLat,
+        gpsLng,
+        committeeStatus,
+        valuationType,
+        totalValuation,
+        downPayment,
+        installmentsPaid,
+        paymentStatus,
+        notes
+      };
+
+      if (editId) {
+        const idx = state.contracts.findIndex((item) => item.id === editId);
+        if (idx !== -1) state.contracts[idx] = payload;
+        showNotice(`تم تحديث بيانات العقد (${contractNumber}) بنجاح.`);
+      } else {
+        state.contracts.unshift(payload);
+        showNotice(`تمت إضافة العقد الجديد (${contractNumber}) وحفظه محلياً.`);
+      }
+
+      saveToStorage();
+      updateDashboard();
+      closeContractModal();
+    }
+
+    // 11. بطاقة تفصيلية / تقرير فردي للعقد وطباعته
+    window.openSingleReport = function (id) {
+      const c = state.contracts.find((item) => item.id === id);
+      if (!c) return;
+
+      const val = Number(c.totalValuation) || 0;
+      const down = Number(c.downPayment) || 0;
+      const inst = Number(c.installmentsPaid) || 0;
+      const rem = calcDueRemaining(c);
+      const aff = verifyWaterwayAffiliation(c.engineering, c.waterway);
+      const mapsUrl = `https://www.google.com/maps?q=${encodeURIComponent(c.gpsLat)},${encodeURIComponent(c.gpsLng)}`;
+
+      document.getElementById("reportContainer").innerHTML = `
+        <div class="report-box">
+          <div class="report-top">
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--slate-600);">
+              وزارة الموارد المائية والري • قطاع الري • الإدارة العامة لري سوهاج
+            </div>
+            <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); margin: 0.25rem 0;">
+              بطاقة تفصيلية وتقرير ملف تقنين وأملاك دولة — رقم (${esc(c.contractNumber)})
+            </h3>
+            <div class="muted">طبقاً للقانون رقم 144 لسنة 2017 وقانون الموارد المائية والري رقم 147 لسنة 2021</div>
+          </div>
+
+          <div class="report-grid">
+            <div class="report-cell">
+              <div class="report-cell-label">المنتفع / المتعاقد</div>
+              <div class="report-cell-value">${esc(c.applicantName)}</div>
+            </div>
+            <div class="report-cell">
+              <div class="report-cell-label">الرقم القومي أو جهة التعاقد</div>
+              <div class="report-cell-value">${esc(c.nationalIdOrEntity || "غير محدد")}</div>
+            </div>
+            <div class="report-cell">
+              <div class="report-cell-label">الهندسة المختصة</div>
+              <div class="report-cell-value">${esc(c.engineering)}</div>
+            </div>
+            <div class="report-cell">
+              <div class="report-cell-label">المجرى المائي والتبعية</div>
+              <div class="report-cell-value">${esc(c.waterway)} (${esc(aff.label)})</div>
+            </div>
+            <div class="report-cell">
+              <div class="report-cell-label">الاستغلال والمساحة</div>
+              <div class="report-cell-value">${esc(c.usageType)} — ${esc(formatContractArea(c))}</div>
+            </div>
+            <div class="report-cell">
+              <div class="report-cell-label">الإحداثيات الجغرافية (GPS)</div>
+              <div class="report-cell-value">
+                ${Number(c.gpsLat).toFixed(6)}, ${Number(c.gpsLng).toFixed(6)}
+                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="map-link no-print" style="margin-right: 0.4rem;">خرائط جوجل ↗</a>
+              </div>
+            </div>
+            <div class="report-cell">
+              <div class="report-cell-label">موقف اللجنة ونوع التقدير</div>
+              <div class="report-cell-value">${esc(c.committeeStatus)} • ${esc(c.valuationType)}</div>
+            </div>
+            <div class="report-cell">
+              <div class="report-cell-label">حالة السداد</div>
+              <div class="report-cell-value">${esc(c.paymentStatus)}</div>
+            </div>
+          </div>
+
+          <div class="finance-summary" style="margin-bottom: 1rem;">
+            <span>إجمالي التقدير المالي: <strong>${fmtMoney(val)}</strong></span>
+            <span>المقدم المسدد: <strong>${fmtMoney(down)}</strong> | الأقساط المسددة: <strong>${fmtMoney(inst)}</strong></span>
+            <span>المتبقي / المستحق: <strong>${fmtMoney(rem)}</strong></span>
+          </div>
+
+          <div class="report-cell">
+            <div class="report-cell-label">ملاحظات فنية وقانونية</div>
+            <div class="report-cell-value" style="font-weight: 600;">${esc(c.notes || "لا توجد ملاحظات إضافية.")}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("reportModal").classList.add("open");
+    };
+
+    function closeReportModal() {
+      document.getElementById("reportModal").classList.remove("open");
+    }
+
+    // 12. تصدير البيانات المفلترة إلى ملف CSV يدعم العربية (BOM UTF-8) لفتحه في Excel
+    function exportCsvBomUtf8() {
+      const rows = getFilteredContracts();
+      if (rows.length === 0) {
+        showNotice("لا توجد عقود مفلترة لتصديرها إلى CSV.", "err");
+        return;
+      }
+
+      const headers = [
+        "رقم العقد / الملف",
+        "المنتفع / المتعاقد",
+        "الرقم القومي أو جهة التعاقد",
+        "الهندسة المختصة",
+        "المجرى المائي",
+        "تأكيد التبعية وحرم الري",
+        "نوع الاستغلال",
+        "المساحة",
+        "خط العرض (Latitude)",
+        "خط الطول (Longitude)",
+        "موقف اللجنة الفنية والمعاينة",
+        "نوع التقدير",
+        "إجمالي التقدير المالي (ج.م)",
+        "المقدم المسدد (ج.م)",
+        "الأقساط المسددة (ج.م)",
+        "الأقساط المستحقة / المتبقي (ج.م)",
+        "حالة السداد",
+        "ملاحظات"
+      ];
+
+      const lines = [headers.join(",")];
+
+      rows.forEach((c) => {
+        const val = Number(c.totalValuation) || 0;
+        const down = Number(c.downPayment) || 0;
+        const inst = Number(c.installmentsPaid) || 0;
+        const rem = calcDueRemaining(c);
+
+        const cells = [
+          c.contractNumber,
+          c.applicantName,
+          c.nationalIdOrEntity || "",
+          c.engineering,
+          c.waterway,
+          c.waterwayVerified !== false ? "مؤكد" : "غير مؤكد",
+          c.usageType,
+          formatContractArea(c),
+          c.gpsLat,
+          c.gpsLng,
+          c.committeeStatus,
+          c.valuationType,
+          val.toFixed(2),
+          down.toFixed(2),
+          inst.toFixed(2),
+          rem.toFixed(2),
+          c.paymentStatus,
+          c.notes || ""
+        ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`);
+
+        lines.push(cells.join(","));
+      });
+
+      const bom = "\uFEFF";
+      const blob = new Blob([bom + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `sohag-irrigation-contracts-${stamp}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showNotice(`تم تصدير ${rows.length} عقد إلى ملف CSV (UTF-8 BOM) لفتحه في Excel.`);
+    }
+
+    // 13. ربط الأحداث وتهيئة المنظومة
+    function bindEvents() {
+      document.getElementById("searchBox").addEventListener("input", (e) => {
+        state.filters.search = e.target.value;
+        updateDashboard();
+      });
+
+      document.getElementById("filterEng").addEventListener("change", (e) => {
+        state.filters.engineering = e.target.value;
+        updateDashboard();
+      });
+
+      document.getElementById("filterUsage").addEventListener("change", (e) => {
+        state.filters.usageType = e.target.value;
+        updateDashboard();
+      });
+
+      document.getElementById("filterCommittee").addEventListener("change", (e) => {
+        state.filters.committeeStatus = e.target.value;
+        updateDashboard();
+      });
+
+      document.getElementById("filterPayment").addEventListener("change", (e) => {
+        state.filters.paymentStatus = e.target.value;
+        updateDashboard();
+      });
+
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        state.filters = {
+          search: "",
+          engineering: "ALL",
+          usageType: "ALL",
+          committeeStatus: "ALL",
+          paymentStatus: "ALL"
+        };
+        document.getElementById("searchBox").value = "";
+        document.getElementById("filterEng").value = "ALL";
+        document.getElementById("filterUsage").value = "ALL";
+        document.getElementById("filterCommittee").value = "ALL";
+        document.getElementById("filterPayment").value = "ALL";
+        updateDashboard();
+      });
+
+      document.getElementById("addContractBtn").addEventListener("click", openAddModal);
+      document.getElementById("closeContractModalBtn").addEventListener("click", closeContractModal);
+      document.getElementById("cancelContractBtn").addEventListener("click", closeContractModal);
+      document.getElementById("usageType").addEventListener("change", handleUsageChange);
+
+      ["areaFeddan", "areaQirat", "areaSahm"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateAgriHint);
+      });
+
+      ["totalValuation", "downPayment", "installmentsPaid"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateFinancePreview);
+      });
+
+      document.getElementById("contractForm").addEventListener("submit", submitContractForm);
+
+      document.getElementById("closeReportModalBtn").addEventListener("click", closeReportModal);
+      document.getElementById("closeReportFooterBtn").addEventListener("click", closeReportModal);
+      document.getElementById("printSingleBtn").addEventListener("click", () => window.print());
+      document.getElementById("printFilteredBtn").addEventListener("click", () => window.print());
+
+      document.getElementById("exportCsvBtn").addEventListener("click", exportCsvBomUtf8);
+
+      document.getElementById("resetSeedBtn").addEventListener("click", () => {
+        state.contracts = [...SEED_CONTRACTS];
+        saveToStorage();
+        updateDashboard();
+        showNotice("تمت استعادة البيانات التجريبية النموذجية بنجاح.");
+      });
+
+      document.getElementById("clearAllBtn").addEventListener("click", () => {
+        state.contracts = [];
+        saveToStorage();
+        updateDashboard();
+        showNotice("تم تفريغ سجل العقود بأمان. يمكنك إضافة عقود جديدة أو استعادة البيانات التجريبية.");
+      });
+
+      document.getElementById("contractModal").addEventListener("click", (e) => {
+        if (e.target.id === "contractModal") closeContractModal();
+      });
+
+      document.getElementById("reportModal").addEventListener("click", (e) => {
+        if (e.target.id === "reportModal") closeReportModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeContractModal();
+          closeReportModal();
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      populateEngineerings();
+      state.contracts = loadFromStorage();
+      bindEvents();
+      updateDashboard();
+    });
+  </script>
+</body>
+</html>
